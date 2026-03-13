@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam · DevOps & Cloud Resume</title>
+    <!-- Font Awesome 5 for icons (professional touch) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* global reset & typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f3 0%, #d9e2e9 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2.5rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* main card – web resume */
+        .resume-card {
+            max-width: 1150px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 30px 55px -20px rgba(0, 30, 50, 0.4);
+            overflow: hidden;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* header area: dark elegant */
+        .header {
+            background: #0b202f;
+            color: white;
+            padding: 2.5rem 3rem 2rem 3rem;
+        }
+
+        .name-title h1 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 0.3rem;
+            color: white;
+        }
+
+        .name-title .subhead {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #aaccff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .subhead i {
+            color: #6c9bd2;
+            font-size: 1.3rem;
+        }
+
+        .badge-exp {
+            background: rgba(255,255,255,0.12);
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: 1px solid #3d5e7a;
+            color: #d6e6ff;
+            margin-left: 10px;
+        }
+
+        /* contact row with icons */
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.2rem;
+            margin-top: 2rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #264a66;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.02);
+            padding: 0.4rem 1rem 0.4rem 0.8rem;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            width: 1.6rem;
+            color: #7eb3e6;
+        }
+
+        .contact-item a {
+            color: #f0f7ff;
+            text-decoration: none;
+            font-weight: 400;
+            border-bottom: 1px dotted transparent;
+        }
+
+        .contact-item a:hover {
+            border-bottom: 1px dotted #7eb3e6;
+            color: white;
+        }
+
+        /* main two-column layout */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .left-panel {
+            background: #f9fcff;
+            flex: 1 1 330px;
+            padding: 2.5rem 2.2rem;
+            border-right: 1px solid #e2eaf1;
+        }
+
+        .right-panel {
+            background: white;
+            flex: 2 1 530px;
+            padding: 2.5rem 2.8rem 2.8rem 2.8rem;
+        }
+
+        /* section headings */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: -0.01em;
+            color: #0e2e44;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid rgba(25, 110, 180, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title i {
+            color: #1a6bb0;
+            font-size: 1.4rem;
+            width: 2rem;
+        }
+
+        /* left panel blocks */
+        .skillset {
+            margin-bottom: 2.5rem;
+        }
+
+        .skill-tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 1px solid #cbdae7;
+            padding: 0.4rem 1.1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #113750;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.15s;
+        }
+
+        .skill-tag:hover {
+            background: #1d4b6e;
+            border-color: #1d4b6e;
+            color: white;
+        }
+
+        .exp-highlight {
+            margin: 1.8rem 0 2rem 0;
+            background: #e7f0f9;
+            padding: 1.5rem 1.4rem;
+            border-radius: 22px;
+            border-left: 6px solid #1f6392;
+        }
+
+        .exp-highlight p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #003153;
+            line-height: 1.5;
+        }
+
+        .exp-highlight strong {
+            font-weight: 700;
+            color: #0b4068;
+        }
+
+        .highlight-number {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #1d4f7a;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .cert-item {
+            display: flex;
+            gap: 12px;
+            margin: 1.2rem 0;
+            align-items: center;
+        }
+
+        .cert-item i {
+            color: #1f6392;
+            font-size: 1.3rem;
+        }
+
+        /* timeline / experience on right */
+        .job {
+            margin-bottom: 2.2rem;
+        }
+
+        .job-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 0.2rem;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0b2637;
+        }
+
+        .job-company {
+            font-weight: 600;
+            color: #1d6fb0;
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            background: #ebf3fa;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            color: #1a4b72;
+            font-weight: 500;
+        }
+
+        .job-desc {
+            margin-top: 10px;
+            padding-left: 0.5rem;
+            border-left: 3px solid #c0d9f0;
+            padding-left: 1.2rem;
+            color: #1e2f3c;
+            line-height: 1.6;
+        }
+
+        .job-desc ul {
+            list-style: none;
+        }
+
+        .job-desc li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            gap: 10px;
+        }
+
+        .job-desc li i {
+            color: #1d6fb0;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            width: 1rem;
+        }
+
+        /* project cards (added few) */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .project-item {
+            background: #f2f8ff;
+            border-radius: 24px;
+            padding: 1.3rem 1rem 1rem 1.2rem;
+            border: 1px solid #dde9f2;
+            transition: 0.1s ease;
+        }
+
+        .project-item:hover {
+            background: #e3effa;
+            border-color: #a9c9e9;
+        }
+
+        .project-item i {
+            font-size: 1.6rem;
+            color: #1f6392;
+            margin-bottom: 8px;
+        }
+
+        .project-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #10344d;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: #2a475e;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dotted #b7cfdf;
+            margin: 1.5rem 0 1rem 0;
+            opacity: 0.6;
+        }
+
+        /* footer / small print */
+        .footer-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #97aebb;
+            padding: 1rem 2rem;
+            background: #f1f7fd;
+            border-top: 1px solid #d7e2eb;
+            letter-spacing: 0.3px;
+        }
+
+        /* mobile tweaks */
+        @media (max-width: 750px) {
+            .header { padding: 1.8rem; }
+            .name-title h1 { font-size: 2.5rem; }
+            .left-panel { border-right: none; border-bottom: 1px solid #dbe5ed; }
+            .contact-bar { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-card">
+        <!-- header: sam's details -->
+        <div class="header">
+            <div class="name-title">
+                <h1>Sam <span style="font-weight:300; color:#9cb9d9;">Elny</span></h1>
+                <div class="subhead">
+                    <i class="fas fa-cloud"></i> DevOps & Cloud Architect
+                    <span class="badge-exp"><i class="fas fa-star" style="font-size:0.8rem;"></i> 15+ years dev · 3 yrs Cloud native</span>
+                </div>
+            </div>
+            <!-- contact info exactly as given -->
+            <div class="contact-bar">
+                <div class="contact-item"><i class="fas fa-phone-alt"></i> <span>+91 486423151</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:samelny@gmail.com">samelny@gmail.com</a></div>
+                <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="https://sam.linkedin.com" target="_blank">sam.linkedin.com</a></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Bangalore, India</div>
+            </div>
+        </div>
+        
+        <!-- main two columns: left = core skills / exp highlights, right = work + projects -->
+        <div class="main-content">
+            <!-- LEFT PANEL: skills, 15+ years highlight, certs etc -->
+            <div class="left-panel">
+                <!-- skills cloud -->
+                <div class="skillset">
+                    <div class="section-title"><i class="fas fa-code"></i> core toolbox</div>
+                    <div class="skill-tag-cloud">
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">Azure</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Go</span>
+                        <span class="skill-tag">CI/CD (GitHub Actions)</span>
+                        <span class="skill-tag">Ansible</span>
+                        <span class="skill-tag">Prometheus</span>
+                        <span class="skill-tag">Grafana</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">GitOps</span>
+                        <span class="skill-tag">Istio</span>
+                    </div>
+                </div>
+
+                <!-- big exp block: 15+ years dev, last 3 devops/cloud -->
+                <div class="exp-highlight">
+                    <p>
+                        <span class="highlight-number">15+</span> years of software development depth<br>
+                        → last <strong>3 years pure DevOps & Cloud</strong> (since 2022)
+                    </p>
+                    <p style="margin-top:12px; font-size:0.98rem;">
+                        <i class="fas fa-check-circle" style="color:#1f6392;"></i> Built & scaled cloud infrastructure for fintech & e‑commerce.
+                    </p>
+                </div>
+
+                <!-- few certifications / side -->
+                <div class="skillset" style="margin-top:20px;">
+                    <div class="section-title"><i class="fas fa-certificate"></i> validation</div>
+                    <div class="cert-item"><i class="fab fa-aws"></i> AWS Solutions Architect Pro</div>
+                    <div class="cert-item"><i class="fas fa-cloud"></i> CKA (Certified Kubernetes Administrator)</div>
+                    <div class="cert-item"><i class="fas fa-shield-alt"></i> HashiCorp Terraform Associate</div>
+                    <div class="cert-item"><i class="fas fa-tools"></i> Azure DevOps Engineer Expert</div>
+                </div>
+
+                <!-- language / extra -->
+                <div style="margin-top:25px;">
+                    <div class="section-title"><i class="fas fa-globe"></i> communities</div>
+                    <div style="display:flex; gap:1.2rem;">
+                        <span><i class="fab fa-github"></i> sam-cld</span>
+                        <span><i class="fab fa-medium"></i> devops-sam</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: experience (with 15+ years story) + projects -->
+            <div class="right-panel">
+                <!-- experience block -->
+                <div class="section-title"><i class="fas fa-briefcase"></i> seniority timeline</div>
+
+                <!-- current role: devops lead (last 3 years) -->
+                <div class="job">
+                    <div class="job-header">
+                        <span class="job-title">Staff DevOps Engineer</span>
+                        <span class="job-date">2022 – present</span>
+                    </div>
+                    <div class="job-company">CloudNative Fintech · (Remote)</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> Migrated 15+ microservices from VM to EKS, reduced deployment time by 40%.</li>
+                            <li><i class="fas fa-chevron-right"></i> Designed GitOps pipeline using ArgoCD & Terraform; multi‑account AWS landing zone.</li>
+                            <li><i class="fas fa-chevron-right"></i> Implemented observability stack (Prometheus, Loki, Tempo) covering 99.9% SLIs.</li>
+                            <li><i class="fas fa-chevron-right"></i> Led 3 cloud‑native training sessions for internal dev teams (Docker/K8s).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- role before: full-stack & lead, showing 12+ years dev background -->
+                <div class="job">
+                    <div class="job-header">
+                        <span class="job-title">Senior Software Developer / Tech Lead</span>
+                        <span class="job-date">2010 – 2022</span>
+                    </div>
+                    <div class="job-company">Multiple product firms · (India/UK clients)</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> Designed & built scalable backend services (Java, Python, Node) for edtech & logistics.</li>
+                            <li><i class="fas fa-chevron-right"></i> Led migration of monolith to service‑oriented architecture (SOA) with 30+ engineering teams.</li>
+                            <li><i class="fas fa-chevron-right"></i> Introduced containerized development & CI (Jenkins) — early adopter of Docker in 2017.</li>
+                            <li><i class="fas fa-chevron-right"></i> Mentored 8 junior engineers, many later transitioned to DevOps roles.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- first 5 years (early career) – summarised -->
+                <div class="job">
+                    <div class="job-header">
+                        <span class="job-title">Software Developer</span>
+                        <span class="job-date">2008 – 2010</span>
+                    </div>
+                    <div class="job-company">Stratasys Solutions · Bangalore</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> Full stack development (C#, .NET, SQL) for internal inventory system.</li>
+                            <li><i class="fas fa-chevron-right"></i> Won internal automation award for log analysis script (Python).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- horizontal rule before projects -->
+                <hr>
+
+                <!-- FEW PROJECTS (as requested) -->
+                <div class="section-title"><i class="fas fa-folder-open"></i> featured cloud projects</div>
+                <div class="project-grid">
+                    <!-- project 1 -->
+                    <div class="project-item">
+                        <i class="fas fa-dharmachakra"></i>
+                        <div class="project-name">K8s Cost optimizer</div>
+                        <div class="project-desc">Kubernetes operator that rightsizes pods based on custom metrics, saved 32% cloud spend.</div>
+                    </div>
+                    <!-- project 2 -->
+                    <div class="project-item">
+                        <i class="fas fa-infinity"></i>
+                        <div class="project-name">Terraformer</div>
+                        <div class="project-desc">Modular Terraform blueprint for multi‑region EKS + managed DB, used by 6 internal teams.</div>
+                    </div>
+                    <!-- project 3 -->
+                    <div class="project-item">
+                        <i class="fas fa-shield-virus"></i>
+                        <div class="project-name">GitOps Security</div>
+                        <div class="project-desc">Policy-as-code with OPA/Gatekeeper, preventing CVEs in production clusters.</div>
+                    </div>
+                    <!-- project 4 -->
+                    <div class="project-item">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="project-name">SLI dashboard</div>
+                        <div class="project-desc">Real‑time SLO dashboard using prometheus-operator & Grafana, adopted by 4 teams.</div>
+                    </div>
+                    <!-- project 5 (extra) -->
+                    <div class="project-item">
+                        <i class="fas fa-database"></i>
+                        <div class="project-name">RDS auto-patch</div>
+                        <div class="project-desc">Lambda + Step functions to automate RDS patching with zero‑downtime.</div>
+                    </div>
+                </div>
+
+                <!-- small note: 15+ years summary again -->
+                <div style="margin-top: 28px; background: #f6fafd; padding: 1rem 1.5rem; border-radius: 100px 20px 20px 100px; border-left: 4px solid #0b4f7c;">
+                    <i class="fas fa-quote-left" style="color:#1f6392; opacity:0.6;"></i> 
+                    Blending 15+ years of software engineering with deep DevOps — building platforms, not just infrastructure.
+                </div>
+            </div>
+        </div>
+
+        <!-- footer with phone/email repeated elegantly -->
+        <div class="footer-note">
+            <i class="fas fa-mobile-alt"></i> +91 486423151  &nbsp;|&nbsp; 
+            <i class="fas fa-envelope-open-text"></i> samelny@gmail.com  &nbsp;|&nbsp; 
+            <i class="fab fa-linkedin"></i> https://sam.linkedin.com  &nbsp;|&nbsp; 
+            <span># DevOps since 2022</span>
+        </div>
+    </div>
+    <!-- (all contact details exactly as provided: +91 486423151, samelny@gmail.com, linkedin profile https://sam.linkedin.com) -->
+</body>
+</html>
